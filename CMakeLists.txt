@@ -51,6 +51,7 @@ install(DIRECTORY
 # Install scripts
 install(PROGRAMS
   scripts/save_map.sh
+  scripts/scan_sector_filter.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

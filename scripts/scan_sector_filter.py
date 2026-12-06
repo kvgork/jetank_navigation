@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Blank sectors of the lidar scan that only see the robot itself.
+"""
+Blank sectors of the lidar scan that only see the robot itself.
 
 The RPLidar sits 6.5 cm behind the robot centre, behind the arm base, so the
 front of the scan (about -40..+40 deg in the robot frame) returns the robot's
@@ -8,12 +9,11 @@ own arm at 8-12 cm. This node republishes the scan with those beams set to NaN
 range_max: an out-of-range value would let the costmap clear real obstacles.
 
 Subscribes ``scan_in`` (default /scan_raw), publishes ``scan_out`` (/scan).
-Parameters:
-  exclude_sectors_deg  flat list of [min, max] pairs in the ROBOT frame
-                       (0 = forward, +90 = left), default [-40.0, 40.0]
-  robot_frame          frame the sectors are given in (default base_link)
-  laser_yaw_deg        fallback laser yaw in the robot frame when TF is not
-                       available within 5 s (URDF: 180)
+ROS parameters: ``exclude_sectors_deg`` is a flat list of [min, max] pairs in
+the ROBOT frame (0 = forward, +90 = left), default [-40.0, 40.0];
+``robot_frame`` is the frame the sectors are given in (default base_link);
+``laser_yaw_deg`` is the fallback laser yaw in the robot frame when TF is not
+available within 5 s (URDF: 180).
 """
 
 import math

@@ -135,11 +135,13 @@ controller_server:
       plugin: "dwb_core::DWBLocalPlanner"
       min_vel_x: 0.0
       min_vel_y: 0.0
-      max_vel_x: 0.3
+      # Limits from the 2026-12-18 base calibration (motor_params.yaml): real top
+      # 0.049 m/s straight, 0.39 rad/s spin; kept ~10 % below.
+      max_vel_x: 0.045
       max_vel_y: 0.0
-      max_vel_theta: 1.0
+      max_vel_theta: 0.35
       min_speed_xy: 0.0
-      max_speed_xy: 0.3
+      max_speed_xy: 0.045
       min_speed_theta: 0.0
       acc_lim_x: 0.5
       acc_lim_y: 0.0
@@ -147,8 +149,8 @@ controller_server:
       decel_lim_x: -0.5
       decel_lim_y: 0.0
       decel_lim_theta: -1.0
-      # Sample budget sized for this robot's velocity envelope (0..0.3 m/s,
-      # +/-1 rad/s): 10x20 = 200 trajectories/cycle at 20 Hz controller_frequency
+      # Sample budget sized for this robot's velocity envelope (0..0.045 m/s,
+      # +/-0.35 rad/s): 10x20 = 200 trajectories/cycle at 20 Hz controller_frequency
       # gives the same resolution per m/s that upstream defaults (20x40=800)
       # assume for faster robots. Retune if oscillation is observed.
       vx_samples: 10
@@ -160,7 +162,7 @@ controller_server:
       angular_granularity: 0.025
       transform_tolerance: 0.2
       xy_goal_tolerance: 0.25
-      trans_stopped_velocity: 0.25
+      trans_stopped_velocity: 0.01  # must stay below max_vel_x
       short_circuit_trajectory_evaluation: True
       stateful: True
       critics: ["RotateToGoal", "Oscillation", "BaseObstacle", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
@@ -294,6 +296,6 @@ behavior_server:
     transform_tolerance: 0.1
     use_sim_time: False
     simulate_ahead_time: 2.0
-    max_rotational_vel: 1.0
-    min_rotational_vel: 0.4
+    max_rotational_vel: 0.35   # calibrated top spin 0.39 rad/s
+    min_rotational_vel: 0.25   # slowest measured spin 0.28 rad/s (duty 0.6)
     rotational_acc_lim: 3.2
